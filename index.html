@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بورتفوليو ماجد</title>
+<meta name="claude:search" content="موقع بورتفوليو شخصي باللغة العربية لطالب تقنية مالية يوظّف الذكاء الاصطناعي ويبحث عن تدريب تعاوني. يعرض مشاريع المدفوعات والمخاطر والسيولة والأسهم كدراسات حالة مع لقطات شاشة وتصفية حسب المجال، وأقسام للمهارات والتواصل. تصميم كحلي داكن مع أخضر زمردي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#0b1d36;--navy2:#132a4a;--em:#10b981;--em2:#34d399;--blue:#3b82f6;
+--bg:light-dark(#ffffff,#0a1628);--alt:light-dark(#f1f5f9,#0f2038);--ink:light-dark(#0f172a,#e8eef6);
+--mute:light-dark(#475569,#9fb0c6);--line:light-dark(#dbe3ec,#22364f);--card:light-dark(#ffffff,#112540);
+--emInk:light-dark(#047857,#34d399)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--em2);outline-offset:3px}
+.pri{background:var(--em);color:#04261a}
+.pri:hover{background:var(--em2)}
+.ghost{border-color:#ffffff44;color:#fff}
+.ghost:hover{border-color:#fff}
+.off{opacity:.55;cursor:not-allowed}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{font-weight:700;font-size:19px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--em);display:grid;place-items:center;font-style:normal;color:var(--navy);font-size:15px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;color:#c9d6e6;border-radius:8px;white-space:nowrap}
+nav ul a:hover{color:#fff;background:#ffffff10}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding-top:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#10b98122;color:var(--em2);padding:6px 14px;border-radius:99px;font-size:14.5px;font-weight:500}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--em2)}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700;margin:18px 0 16px;line-height:1.1}
+.hero p{color:#c9d6e6;font-size:clamp(16.5px,1.6vw,18.5px);max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{font-size:13.5px;color:#9fb0c6;margin-top:12px}
+.art svg{width:100%;height:auto;display:block;direction:ltr}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff1a;border-radius:14px;overflow:hidden;margin-top:clamp(32px,5vw,56px)}
+.facts div{background:var(--navy);padding:18px 20px}
+.facts b{display:block;font-size:22px;color:var(--em2)}
+.facts span{color:#c9d6e6;font-size:14.5px}
+.hero .wrap.facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;align-items:stretch}
+
+/* sections */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:32px}
+.head p{color:var(--mute);max-width:38em}
+.alt{background:var(--alt)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:28px}
+.flow.steps{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.flow.steps b{font-size:17px;margin-bottom:4px}
+.flow div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.flow b{display:block;color:var(--emInk);font-size:15px}
+.flow span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;grid-auto-flow:dense}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.case h3{font-size:21px}
+.case dl{margin:0;display:grid;gap:10px}
+.case dt{font-size:13.5px;font-weight:700;color:var(--emInk)}
+.case dd{margin:0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;padding:3px 10px;border-radius:99px;background:var(--alt);border:1px solid var(--line)}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--card)}
+.empty svg{width:88px;height:88px}
+.empty h3{font-size:22px;margin-bottom:6px}
+.empty p{color:var(--mute)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.sk h3{font-size:20px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.sk h3 i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.sk p{color:var(--mute);font-size:15px;margin-bottom:14px}
+.draft{font-size:13.5px;color:var(--mute);margin-top:16px}
+
+/* contact */
+.contact{background:var(--navy);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact p{color:#c9d6e6}
+.links{display:grid;gap:12px}
+.links a,.links div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1f;text-decoration:none}
+.links span{color:#9fb0c6;font-size:14.5px}
+footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px);text-align:center}
+
+@media(max-width:900px){
+ .hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .art{max-width:520px;margin-inline:auto;width:100%}
+ .flow,.flow.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skills{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ nav ul{display:none}
+ .hero .wrap.facts{grid-template-columns:minmax(0,1fr)}
+ .empty{grid-template-columns:minmax(0,1fr)}
+ .flow,.flow.steps{grid-template-columns:minmax(0,1fr)}
+}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.case{padding:0;overflow:hidden}
+.case .shot{aspect-ratio:16/10;background:var(--alt);border-bottom:1px solid var(--line);overflow:hidden}
+.case .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.case:not(.big) .shot{order:-1}
+.case .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.case .kind{font-size:13.5px;color:var(--mute)}
+.case .proof{font-size:14px;background:light-dark(#ecfdf5,#0d2e26);color:var(--emInk);border-radius:10px;padding:10px 12px}
+.case .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.case .act a{min-height:44px;font-size:15px;padding:0 16px}
+.sec{background:transparent;color:var(--emInk);border-color:var(--line)!important}
+.aib{display:inline-block;margin-top:8px;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#eff6ff,#10264a);color:light-dark(#1d4ed8,#93c5fd)}
+.ask{font-size:14.5px;color:var(--mute);align-self:center}
+.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.big .shot{aspect-ratio:auto;border-bottom:0;border-inline-start:1px solid var(--line)}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.more div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.more b{display:block;font-size:17px}
+.more span{font-size:13.5px;color:var(--emInk)}
+.more p{color:var(--mute);font-size:15px;margin-top:6px}
+.more a{font-size:14.5px;color:var(--emInk);display:inline-block;margin-top:8px}
+@media(max-width:900px){.big{grid-template-columns:minmax(0,1fr)}.big .shot{border-inline-start:0;border-bottom:1px solid var(--line);order:-1}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#top"><i>م</i>ماجد العتيبي</a>
+ <ul>
+  <li><a href="#projects">المشاريع</a></li>
+  <li><a href="#more">أعمال أخرى</a></li>
+  <li><a href="#skills">المهارات</a></li>
+  <li><a href="#contact">التواصل</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <span class="tag"><b></b>متاح لتدريب تعاوني</span>
+   <h1>ماجد العتيبي، تقني مالي يبني بالذكاء الاصطناعي ويتحقق من النتائج</h1>
+   <p>أدرس دبلوم التقنية المالية في جامعة أم القرى. أستخدم أدوات الذكاء الاصطناعي لتحويل مشكلة مالية إلى نموذج أولي يعمل في وقت قصير: عمليات المدفوعات والتسويات، ومراجعة مخاطر المعاملات، وتوقع السيولة، واختبار استراتيجيات الأسهم. ثم أتحقق من النتائج بالاختبارات وأوثّق حدود كل نموذج. أبحث عن تدريب تعاوني في فريق تقنية مالية أو مصرفي.</p>
+   <div class="cta">
+    <a class="btn pri" href="#projects">استعرض مشاريعي</a>
+    <span class="btn ghost off" aria-disabled="true" title="يُضاف عند رفع ملف السيرة الذاتية">تحميل السيرة الذاتية</span>
+   </div>
+   <p class="note">السيرة الذاتية تُضاف قريباً.</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 520 440" role="img">
+    <defs>
+     <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c3a63"/><stop offset="1" stop-color="#0e2442"/></linearGradient>
+     <linearGradient id="cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#0d8f68"/></linearGradient>
+     <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>
+    </defs>
+    <!-- grid backdrop -->
+    <g stroke="#ffffff10">
+     <path d="M20 80H500M20 160H500M20 240H500M20 320H500M20 400H500"/>
+    </g>
+    <!-- dashboard panel -->
+    <rect x="18" y="40" width="300" height="230" rx="18" fill="#132d52" stroke="#ffffff1c"/>
+    <text x="294" y="76" fill="#9fb0c6" font-size="14" text-anchor="end" font-family="IBM Plex Sans Arabic">نمو التدفق النقدي</text>
+    <text x="294" y="108" fill="#fff" font-size="26" font-weight="700" text-anchor="end" font-family="IBM Plex Sans Arabic">لوحة مالية</text>
+    <path d="M40 236 L80 214 L120 222 L160 190 L200 196 L240 160 L290 132 L290 252 L40 252Z" fill="url(#ar)"/>
+    <path d="M40 236 L80 214 L120 222 L160 190 L200 196 L240 160 L290 132" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="290" cy="132" r="7" fill="#34d399" stroke="#132d52" stroke-width="3"/>
+    <g fill="#3b82f6" opacity=".55"><rect x="48" y="244" width="14" height="8" rx="2"/><rect x="88" y="240" width="14" height="12" rx="2"/><rect x="128" y="236" width="14" height="16" rx="2"/><rect x="168" y="230" width="14" height="22" rx="2"/><rect x="208" y="226" width="14" height="26" rx="2"/><rect x="248" y="220" width="14" height="32" rx="2"/></g>
+    <!-- phone -->
+    <ellipse cx="400" cy="420" rx="92" ry="10" fill="#000" opacity=".25"/>
+    <rect x="318" y="70" width="170" height="340" rx="28" fill="#0a1a30"/>
+    <rect x="326" y="78" width="154" height="324" rx="22" fill="url(#ph)"/>
+    <rect x="378" y="88" width="50" height="8" rx="4" fill="#0a1a30"/>
+    <text x="464" y="128" fill="#9fb0c6" font-size="12" text-anchor="end" font-family="IBM Plex Sans Arabic">الرصيد المتاح</text>
+    <text x="464" y="154" fill="#fff" font-size="21" font-weight="700" text-anchor="end" font-family="IBM Plex Sans Arabic">٨٬٤٢٠ ر.س</text>
+    <!-- card inside phone -->
+    <rect x="340" y="170" width="126" height="78" rx="10" fill="url(#cd)"/>
+    <rect x="350" y="184" width="22" height="16" rx="3" fill="#ffe08a"/>
+    <path d="M361 184V200M350 192H372" stroke="#c9a640" stroke-width="1"/>
+    <rect x="350" y="222" width="70" height="6" rx="3" fill="#ffffff99"/>
+    <circle cx="444" cy="228" r="9" fill="#ffffff55"/><circle cx="454" cy="228" r="9" fill="#ffffff88"/>
+    <!-- transaction rows -->
+    <g font-family="IBM Plex Sans Arabic" font-size="12">
+     <rect x="340" y="262" width="126" height="34" rx="8" fill="#ffffff0d"/>
+     <circle cx="453" cy="279" r="8" fill="#10b98144"/><text x="438" y="283" fill="#dbe6f3" text-anchor="end">تحويل</text><text x="350" y="283" fill="#34d399">+٥٠٠</text>
+     <rect x="340" y="302" width="126" height="34" rx="8" fill="#ffffff0d"/>
+     <circle cx="453" cy="319" r="8" fill="#3b82f644"/><text x="438" y="323" fill="#dbe6f3" text-anchor="end">فاتورة</text><text x="350" y="323" fill="#9fb0c6">−١٢٠</text>
+     <rect x="340" y="342" width="126" height="34" rx="8" fill="#ffffff0d"/>
+     <circle cx="453" cy="359" r="8" fill="#10b98144"/><text x="438" y="363" fill="#dbe6f3" text-anchor="end">ادخار</text><text x="350" y="363" fill="#34d399">+٢٠٠</text>
+    </g>
+    <!-- secure badge -->
+    <g transform="translate(36 300)">
+     <rect width="168" height="64" rx="14" fill="#fff"/>
+     <circle cx="138" cy="32" r="18" fill="#10b9811f"/>
+     <path d="M138 20l11 4v8c0 7-5 12-11 14-6-2-11-7-11-14v-8z" fill="#10b981"/>
+     <path d="M133 32l4 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+     <text x="112" y="29" fill="#0b1d36" font-size="14" font-weight="700" text-anchor="end" font-family="IBM Plex Sans Arabic">معاملة آمنة</text>
+     <text x="112" y="48" fill="#475569" font-size="12" text-anchor="end" font-family="IBM Plex Sans Arabic">تحقق ثنائي</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+ <div class="wrap facts">
+  <div><b>19 مشروعاً</b><span>في التقنية المالية والبيانات والتحول الرقمي</span></div>
+  <div><b>139 اختباراً آلياً</b><span>ناجحة في MIZAN وATLAS وEquity Lab</span></div>
+  <div><b>دبلوم التقنية المالية</b><span>جامعة أم القرى، الكلية التطبيقية</span></div>
+ </div>
+</header>
+
+<section class="band alt" id="method">
+ <div class="wrap">
+  <div class="head">
+   <h2>طريقتي في العمل</h2>
+   <p>أستخدم الذكاء الاصطناعي أداةً للبناء، والقرار في النهاية للأرقام والاختبارات.</p>
+  </div>
+  <div class="flow steps">
+   <div><b>أبدأ بمشكلة حقيقية</b><span>مثال: ملاحظات السلامة في الروضة متفرقة بين الأوراق والرسائل.</span></div>
+   <div><b>أبني بالذكاء الاصطناعي</b><span>أوجّه الأدوات لبناء نموذج يعمل، ثم أراجع منطقه وبياناته.</span></div>
+   <div><b>أتحقق بالاختبارات</b><span>مثال: 109 اختبارات آلية ناجحة في MIZAN.</span></div>
+   <div><b>أوثّق ما لم ينجح</b><span>مثال: في مختبر السيولة تفوقت طريقة بسيطة على نموذج الذكاء الاصطناعي، فذكرت ذلك.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="projects">
+ <div class="wrap">
+  <div class="head">
+   <h2>المشاريع</h2>
+   <p>المشاريع مرتبة من الأقرب لعمل البنوك وشركات التقنية المالية. كل مشروع دراسة حالة تُقرأ في ٣٠ ثانية: المشكلة، الحل، الأدوات، النتيجة. المشاريع الموسومة «بمساعدة الذكاء الاصطناعي» بنيتها بتوجيه أدوات الذكاء الاصطناعي، ودفاتر Colab كتبتها بنفسي. البيانات تجريبية أو عامة.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="تصفية المشاريع"></div>
+  <div class="grid" id="list"></div>
+ </div>
+</section>
+
+<section class="band alt" id="more">
+ <div class="wrap">
+  <div class="head">
+   <h2>أعمال أخرى</h2>
+   <p>مشاريع خارج التقنية المالية تُظهر مهارات البناء والتصميم والتجريب.</p>
+  </div>
+  <div class="more" id="others"></div>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <div class="head">
+   <h2>المهارات</h2>
+   <p>كل مهارة هنا مستخدمة فعلاً في مشروع واحد على الأقل من المشاريع أعلاه.</p>
+  </div>
+  <div class="skills" id="sk"></div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>لنتحدث عن فرصة تدريب</h2>
+   <p style="margin-top:12px">إذا كانت جهتكم تبحث عن متدرب تعاوني في التقنية المالية، يسعدني التواصل وشرح أي مشروع بالتفصيل وتشغيله أمامكم.</p>
+  </div>
+  <div class="links" id="links"></div>
+ </div>
+</section>
+
+<footer>© ماجد العتيبي · بورتفوليو التقنية المالية</footer>
+
+<script>
+{
+const G = r => 'https://github.com/majid2020asasdf12-star/' + r;
+const D = id => 'https://drive.google.com/file/d/' + id + '/view';
+const cats = [['all','الكل'],['pay','المدفوعات والعمليات'],['inv','الأسواق والاستثمار'],['ai','الذكاء الاصطناعي والبيانات'],['web3','تقنيات ناشئة'],['gov','التحول الرقمي']];
+
+// المشاريع: من مجلد Drive المعتمد فقط، بعد فحص الخصوصية والاكتمال
+const projects = [
+ {ai:1,big:1,cat:'pay',img:'img/mizan.webp',gh:'mizan-fintech-platform',title:'MIZAN: منصة ذكاء العمليات المالية',kind:'نموذج أولي لتحليل عمليات المدفوعات · Python',
+  problem:'المنشآت تحتاج رؤية واحدة لحركة النقد والتسويات ورسوم المعالجة ومخاطر المعاملات بدل جداول متفرقة.',
+  solution:'منصة محلية تستورد ملفات المعاملات، وتقيّدها في دفتر قيد مزدوج، وتطابق التسويات مع الرسوم، وتطبّق ست قواعد مخاطر قابلة للتفسير مع كشف شذوذ اختياري، وتتوقع السيولة حتى 90 يوماً.',
+  tools:['Python','SQLite','scikit-learn','JavaScript','قيد مزدوج','تسويات'],
+  result:'2,881 معاملة تجريبية بدفتر متوازن (صافي صفر)، سجل تدقيق متسلسل بالتجزئة، و11 شاشة عمل.',
+  proof:'109 اختبارات آلية ناجحة، وفحص في المتصفح مرّ على الشاشات الإحدى عشرة كلها.',link:D('1aIxlHIg3p0dUSWLR47Mc9agAO_WCeh2w')},
+ {ai:1,cat:'pay',img:'img/finlens.webp',gh:'finlens',title:'FinLens: ذكاء المعاملات المالية',kind:'لوحة مراجعة معاملات · واجهة عربية',
+  problem:'مراجعة آلاف المعاملات يدوياً بطيئة، والمعاملات التي تستحق المراجعة تضيع بين البقية.',
+  solution:'لوحة تعمل في المتصفح بلا خادم: استيراد CSV مع مطابقة الأعمدة، فلاتر وبحث، مؤشرات أداء، وقواعد مراجعة قابلة للضبط للمبالغ الكبيرة والعمليات الفاشلة والمعرّفات المكررة.',
+  tools:['HTML','CSS','JavaScript','CSV'],
+  result:'720 معاملة تجريبية، نسبة نجاح 92.1%، و51 معاملة مُعلَّمة للمراجعة. التصدير محمي من حقن الصيغ.',
+  proof:'استيراد CSV والتصدير يعملان دون أخطاء على الجوال والكمبيوتر.',link:D('1FLor5cP3PPALKH7UBVwlArFJEQuSGQGR')},
+ {ai:1,cat:'pay',img:'img/tathabbat.webp',gh:'tathabbat',title:'تَثَبَّت: مختبر القرار المالي',kind:'مبادرة توعية بالاحتيال المالي',
+  problem:'معرفة الاحتيال لا تكفي، فكثيرون يضغطون على الرابط تحت ضغط الاستعجال.',
+  solution:'تسعة مواقف تفاعلية تحاكي رسائل احتيال حقيقية، مع قياس قبل التدريب وبعده، ودون تسجيل أو أي بيانات مصرفية.',
+  tools:['HTML','CSS','JavaScript','تصميم سلوكي'],
+  result:'نموذج أولي جاهز للتجربة بثلاث مراحل قياس: قبل، تدريب، بعد.',
+  proof:'المواقف التسعة تعمل كاملة على الجوال والكمبيوتر.',link:D('1tPMypBBBwQwlkmRx9IhPOF-k7PZtGYgg')},
+ {ai:1,cat:'ai',gh:'cashflow-ai-liquidity-lab',title:'Cashflow: مختبر السيولة بالذكاء الاصطناعي',kind:'توقع الرصيد النقدي · Google Colab',
+  problem:'المنشأة تحتاج أن تعرف متى قد ينخفض رصيدها تحت الحد الأدنى قبل أن يحدث.',
+  solution:'توقع الرصيد اليومي بنموذج Amazon Chronos-Bolt، مع تقييم متدحرج مقابل ثلاث طرق بسيطة، ونطاق P10–P90، ولوحة إنذار للاحتياطي.',
+  tools:['Python','Hugging Face','Chronos-Bolt','pandas'],
+  result:'على بيانات سنة تجريبية تفوقت الطريقة البسيطة على النموذج في الآفاق الثلاثة (7 أيام: 1,248 مقابل 1,392 ريالاً خطأً متوسطاً)، فأظهرت اللوحة تحذيراً بدل ادعاء تفوق الذكاء الاصطناعي.',
+  proof:'',link:D('1kI7fwiaKkLMaEtrpzX2bKQHgYGQG4PC9')},
+ {ai:1,cat:'pay',img:'img/mawed.webp',gh:'mawed',title:'مَوعد: يومك المالي أوضح',kind:'تطبيق تحصيل وسيولة للمنشآت الصغيرة',
+  problem:'وفق تقرير Visa لعام 2026، 30% من المنشآت الصغيرة السعودية في العينة تواجه صعوبة في متابعة الفواتير المستحقة.',
+  solution:'تطبيق يومي يرتب أولويات التحصيل ويعرض السيولة المتوقعة خلال 30 يوماً بسيناريوهات تأخير 7 و14 يوماً.',
+  tools:['JavaScript','تخزين محلي','Python','Playwright'],
+  result:'نموذج يعمل ببيانات تجريبية. الفرضية لم تُختبر بعد مع عملاء حقيقيين، وهذا موثّق في المشروع.',
+  proof:'اختبار متصفح ناجح على 4 مقاسات شاشة، ويرفض الدفع الزائد والفواتير المكررة.',link:D('1MFJzRK7sEd076KjEimUZ5DJp0ZLKwU_W')},
+ {ai:1,cat:'inv',img:'img/almarai.webp',gh:'almarai-financial-dashboard',title:'لوحة المراعي المالية 2022–2025',kind:'تحليل قوائم مالية · Excel ولوحة تفاعلية',
+  problem:'قراءة أداء شركة مدرجة عبر عدة سنوات تتطلب جمع الإيرادات والربحية والمديونية في مكان واحد.',
+  solution:'لوحة عربية تفاعلية وملف Excel يحللان الإيرادات وصافي الربح والهوامش وصافي الدين ونسب السيولة لكل سنة.',
+  tools:['Excel','HTML','JavaScript','تحليل النسب المالية'],
+  result:'اكتشفت أن ملف المصدر يحتوي قيماً وسنوات تتعارض مع البيانات الرسمية، فاعتمدت أرقام الشركة وتداول ووثّقت الفروق.',
+  proof:'أرقام 2025 مطابقة لنتائج الشركة المعلنة (إيرادات 22.06 مليار ريال).',link:D('1xZhmIbDOH_uxvJ561ut0sC7w9pmvXtqc')},
+ {ai:1,cat:'inv',title:'موجز تنافسي لشركات المدفوعات 2026',kind:'تقرير تحليلي · Visa وMastercard وPayPal وBlock',
+  problem:'أي شركات المدفوعات العالمية تملك أقوى ربحية هيكلية، وأيها يواجه تحدياً في تحقيق الدخل؟',
+  solution:'مقارنة الأداء الفصلي من القوائم الدورية والبيانات الرسمية مع مراجع لكل رقم.',
+  tools:['تحليل مالي','قوائم فصلية','بحث'],
+  result:'Visa وMastercard الأقوى ربحية، وBlock الأعلى نمواً في إجمالي الربح مع خسائر متزايدة، وPayPal يواجه تحدي تحقيق الدخل رغم نمو المدفوعات.',
+  proof:'',link:D('1wBPTJAyF36LBB1BrMUpWce0Hk1NnIweK')},
+ {ai:1,big:1,cat:'inv',img:'img/equity.webp',gh:'equity-lab',title:'Equity Lab: اختبار استراتيجيات الأسهم',kind:'بحث كمي واختبار تاريخي · Python',
+  problem:'كيف نعرف إن كانت استراتيجية تجمع التحليل الفني والأساسي أفضل فعلاً من المؤشر بعد التكاليف؟',
+  solution:'محرك اختبار تاريخي على AAPL وMSFT مقابل S&P 500 من 2017 إلى 2022، بقوائم 10-K، وتكلفة 20 نقطة أساس للصفقة، وتحليل حساسية التكاليف.',
+  tools:['Python','pandas','Matplotlib','10-K','Backtesting'],
+  result:'الاستراتيجية المتكاملة 98.5% مقابل 66.5% للمؤشر (Sharpe 1.15 مقابل 0.75)، لكنها لم تتفوق على التحليل الأساسي وحده أو الأوزان المتساوية. القيود والتحيزات موثّقة.',
+  proof:'18 اختباراً آلياً ناجحاً، وإعادة التشغيل تعطي الأرقام نفسها حرفياً.',link:D('1VfqS0qdMaUcfaBVrOW78TQ1e6VSAEikk')},
+ {cat:'inv',gh:'colab-finance-notebooks',title:'التحليل المالي لشركة سديم للتجزئة',kind:'حالة دراسية · مقرر تطبيقات الذكاء الاصطناعي في الأعمال',
+  problem:'شركة تجزئة نمت إيراداتها لكن ربحيتها تراجعت: أين المشكلة، وهل سعر سهمها مبرر؟',
+  solution:'حساب النسب المالية وتحليل دوبونت للعائد على حقوق الملكية، والسيولة والرافعة، والتدفق النقدي الحر، وبيتا السهم، ثم تقييم بالتدفقات النقدية المخصومة مع فحوصات آلية للبيانات.',
+  tools:['Python','pandas','NumPy','DCF','DuPont'],
+  result:'العائد على حقوق الملكية هبط من 19.2% (2023) إلى 10.5% (2025)، والدين إلى حقوق الملكية ارتفع من 0.18 إلى 0.76، والتدفق الحر صار سالباً. القيمة العادلة 13.18 ريالاً عند تكلفة رأس مال 9% مقابل سعر 14.43.',
+  proof:'أعيد تشغيل الكود وتطابقت النتائج.',link:''},
+ {ai:1,cat:'inv',gh:'atlas-equity-agents',title:'ATLAS: وكلاء تحليل الأسهم',kind:'نموذج بحثي متعدد الوكلاء',
+  problem:'التحليل الآلي للأسهم يخلط غالباً بين الإشارة والضجيج، ولا يوضح متى يحتاج السوق لاختبار ضغط.',
+  solution:'وحدات متوازية للتحليل الفني والمخاطر والأساسي والنسبي، وموجّه يفعّل سيناريوهات الضغط عند ظهور إشارة تصعيد، ووكيلا ذكاء اصطناعي اختياريان للتفسير والنقد دون صلاحية تداول.',
+  tools:['Python','JavaScript','Yahoo Finance','Ollama / OpenAI اختياري'],
+  result:'يعمل دون مفاتيح API افتراضياً، ويصدّر تقرير أدلة JSON كاملاً لكل تحليل.',
+  proof:'12 اختباراً آلياً ناجحاً.',link:D('1PqQ6xM3GR6BpiqEk8raCynyCiSFr0QJZ')},
+ {ai:1,cat:'web3',gh:'winterchain-2026',title:'WinterChain 2026: تذاكر وولاء على البلوك تشين',kind:'عقود ذكية · Solidity',
+  problem:'تذاكر الفعاليات تُعاد بيعها وتُزوَّر، ونقاط الولاء يصعب تتبعها.',
+  solution:'تذكرة NFT غير قابلة للنقل بسقف إصدار وتسجيل دخول لمرة واحدة، ونقاط ولاء غير قابلة للنقل، وخادم يصدر رموز QR موقّعة قصيرة العمر.',
+  tools:['Solidity','Hardhat','OpenZeppelin','Python'],
+  result:'نموذج محلي مع اختبارات وحدات، وخطة دفع مقترحة عبر مزود مرخص. موثّق بوضوح أنه غير جاهز للإنتاج.',
+  proof:'7 اختبارات آلية للخادم ناجحة.',link:D('1wAZS0W99xayRW4XF9uEw12yuYxXIqeIQ')},
+ {ai:1,cat:'ai',gh:'live-financial-news-sentiment',title:'تحليل مشاعر الأخبار المالية',kind:'معالجة لغة طبيعية · FinBERT',
+  problem:'الأخبار الاقتصادية تتدفق بسرعة يصعب معها متابعة اتجاه المزاج العام يدوياً.',
+  solution:'جمع عناوين BBC Business مباشرة وتصنيفها إيجابية أو محايدة أو سلبية بنموذج FinBERT، مع إزالة التكرار وتصدير CSV ورسوم بيانية وتحديث كل خمس دقائق.',
+  tools:['Python','FinBERT','Hugging Face','RSS','Google Colab'],
+  result:'مجموعة بيانات تتحدث تلقائياً، مع توضيح أن درجة الثقة ليست دقة مقاسة.',
+  proof:'',link:D('1BK2MINAnsAzniDLYVj4vIMlulRIGlwHf')},
+ {ai:1,cat:'gov',title:'روضتي آمنة: سجل الأمن والسلامة لرياض الأطفال',kind:'مبادرة تحول رقمي · تطبيق ويب يعمل في المتصفح',
+  problem:'ملاحظات السلامة في الروضة تتفرق بين الأوراق والرسائل، فتطول المتابعة ويتأخر إعداد التقارير.',
+  solution:'سجل موحد لكل ملاحظة: الموقع والأثر والاحتمال والأولوية وجهة المتابعة والحالة، مع قائمة فحص يومية من 8 بنود، وخطة تطبيق لأربعة أسابيع بأدوار محددة، ولوحة تقيس نسبة إغلاق الملاحظات وزمن إعداد التقرير قبل المبادرة وبعدها، وتصدير CSV وبطاقة قابلة للطباعة.',
+  tools:['HTML','CSS','JavaScript','Netlify','إدارة المخاطر'],
+  result:'نسخة منشورة تعمل دون تسجيل دخول، وتمنع صراحة إدخال أسماء الأطفال أو بياناتهم الصحية أو صورهم. لم تُسجَّل فيها قياسات فعلية من روضة بعد.',
+  proof:'',link:'https://capable-smakager-b8bac3.netlify.app/',linkText:'فتح التطبيق'},
+ {ai:1,cat:'ai',title:'وكيل ذكاء اصطناعي لتنسيق تكليف جماعي',kind:'وكيل Claude Code متصل بقروب واتساب · تجربة شخصية',
+  problem:'تكليف جماعي في الأمن السيبراني بموعد قريب، وفريق يحتاج تقسيمة واضحة ومتابعة يومية.',
+  solution:'وكيل يقرأ قواعد الدكتور وشرائح المادة، ويضع خطة بسبع مراحل وتوزيعاً للمهام، ويعطي كل عضو مصطلحات وأسئلة إرشادية ليكتب جزءه بنفسه بدل كتابته عنه، ويمرر كل رسالة على ثلاثة مراجعين داخليين قبل إرسالها.',
+  tools:['Claude Code','واتساب','هندسة الأوامر','إدارة المشاريع'],
+  result:'خطة وجدول وموجزات للأعضاء وسجل جودة لكل رسالة. للشفافية: كان الوكيل يكتب في القروب باسمي دون إعلام الزملاء، وحين سأل أحدهم صراحة إن كان الذكاء الاصطناعي هو من يكتب، أوقف الإرسال وأحال الرد لي. الدرس: أي وكيل يتحدث مع أشخاص يجب أن يعرّف نفسه.',
+  proof:'',link:''},
+ {ai:1,cat:'ai',gh:'food-factory-data-cleaning',title:'تنظيف بيانات مصنع أغذية ولوحة متابعة المخزون',kind:'جودة البيانات · Excel ولوحة تفاعلية',
+  problem:'ملف تدريبي من 8 جداول مترابطة لمصنع أغذية فيه تكرار وقيم مفقودة وتنسيقات متضاربة ومعرّفات أجنبية لا تشير لسجل موجود.',
+  solution:'تنظيف موثّق خطوة بخطوة: سجل لكل تعديل بالقيمة قبل وبعد، وتحقق من الربط بين الجداول بصيغ حية، ولوحة تفاعلية تعرض المخزون مقابل الحد الأدنى.',
+  tools:['Excel','Google Sheets','Google Sites','سلامة البيانات المرجعية'],
+  result:'83 تعديلاً موثّقاً (13 صفاً مكرراً حُذف، 34 تاريخاً وُحّد)، وحذف 19 سجلاً بمعرّفات وهمية أو يتيمة، وترك 48 بنداً للمراجعة بدل اختراع قيم.',
+  proof:'',link:'https://sites.google.com/view/abo3tb1/full-page-embed',linkText:'لوحة المخزون التفاعلية',link2:'https://drive.google.com/drive/folders/1nLNk545vqNzIB5C3VFjvtCOHgGUvxh_F'},
+ {cat:'ai',gh:'colab-finance-notebooks',title:'دفاتر Colab في التحليل المالي',kind:'تطبيقات عملية في مقررات الدبلوم',
+  problem:'تطبيق مفاهيم التمويل والبيانات عملياً بدل حلّها نظرياً.',
+  solution:'حاسبة تدفقات نقدية مخصومة تفاعلية، وقرار استثمار بصافي القيمة الحالية، ومصنّف مخاطر معاملات بشجرة قرار، وتحليل 100,000 معاملة بـ PySpark، ومصنّف مشاعر نصوص مصرفية بـ TF-IDF وNaive Bayes. ودالة قيمة حالية (DCF) كتبتها بمساعدة الذكاء الاصطناعي ضمن واجب المقرر، وأثبتها بثلاثة اختبارات وحساب يدوي.',
+  tools:['Python','PySpark','scikit-learn','ipywidgets','unittest','Google Colab'],
+  result:'مثال: صافي القيمة الحالية 3,397 ريالاً لاستثمار 20,000 ريال، فالقرار قبول. التصنيف على بيانات تجريبية صغيرة للتعلم، ولا يمثل دقة حقيقية.',
+  proof:'',link:''},
+ {cat:'pay',title:'محلل مبيعات المتجر الذكي',kind:'مشروع جماعي (4 طلاب) · Google Colab',
+  problem:'متجر إلكترونيات يحتاج معرفة إيراده وتكلفته وربحه والمنتج الأكثر ربحاً.',
+  solution:'دفتر Colab يحسب الإيراد والتكلفة والربح وهامش الربح لكل منتج، ويتوقف تلقائياً إن كانت أي قيمة خاطئة، ثم يجيب عن أسئلة الإدارة برسم بياني.',
+  tools:['Python','pandas','Matplotlib','Google Colab'],
+  result:'إيراد 53,450 ريالاً وربح 17,450 ريالاً (32.6%)، والحاسب المحمول الأعلى ربحاً بـ 6,400 ريال.',
+  proof:'الأرقام مراجعة يدوياً.',link:''},
+ {ai:1,cat:'ai',gh:'financial-data-analysis-ai',title:'تحليل بيانات مالية بمساعدة الذكاء الاصطناعي',kind:'واجب مقرر تطبيقات الذكاء الاصطناعي في الأعمال',
+  problem:'مقارنة أداء ثلاثة أصول تعليمية من ملف أسعار فيه تكرار وقيم مفقودة.',
+  solution:'تنظيف البيانات من 251 إلى 250 صفاً، ثم حساب العوائد والتقلب والارتباط ورسم الأسعار المعيارية.',
+  tools:['Python','pandas','Matplotlib','Google Colab'],
+  result:'تقرير من ثلاث صفحات مع جدول نتائج ومصفوفة ارتباط وكود قابل لإعادة التشغيل ببذرة ثابتة.',
+  proof:'إعادة التشغيل تعطي المخرجات نفسها حرفياً.',link:D('1obTV9SXcCJHVLN_woBoLnKzqQ7thhoSE')},
+ {ai:1,cat:'pay',title:'عرض: الابتكار في التقنية المالية',kind:'عرض تقديمي · 20 شريحة · المستوى الثاني',
+  problem:'كيف تغيّر التقنية طريقة الدفع وحمايته؟',
+  solution:'عرض بثلاثة محاور: البيومترية السلوكية للتحقق الصامت من الهوية، وكيف نجحت Apple Pay بالتكامل الرأسي والترميز (Tokenization)، والأجهزة القابلة للارتداء كأدوات دفع عبر NFC.',
+  tools:['بحث','عرض تقديمي','أمن المدفوعات'],
+  result:'عرض كامل مع نص إلقاء لكل شريحة.',
+  proof:'',link:''}
+
+];
+
+const others = [
+ {gh:'masar-android',t:'مسار',k:'تطبيق Android أصلي',d:'تطبيق إنتاجية عربي بخمس شاشات وتخزين محلي، مكتوب بـ Java دون مكتبات خارجية، واختبارات منطقه ناجحة.',u:D('15gjZsV6Kb9TdtaTjYJ167CRh5tiLMYiW')},
+ {gh:'madar',t:'مدار',k:'منصة معرفة داخلية',d:'نموذج منصة تربط موظفي الشركة بالخبرات خارج فرقهم عبر دليل خبرات وتحديات أسبوعية.',u:D('1_6qoNrcyVVPUCmDYLbLDonn0Uo3R__zO')},
+ {t:'فَسْحَة',k:'ريادة أعمال 2026',d:'منصة تجمع خمسة طلاب في نقاش ميسّر حول مقطع قصير من كتاب، بنموذج إيراد من الترخيص والرعاية.',u:'https://drive.google.com/drive/folders/1JAA-OZaAUzjOM_Vu50n4DU0TgepAZKIz'},
+ {gh:'causal-shift',t:'Causal Shift',k:'تجربة ذكاء اصطناعي سببي',d:'وكيل يتعلم من التدخل لا من الملاحظة فقط: متوسط مكافأة 121.5 مقابل 93.2 للنسخة المعطّلة، مع 8 اختبارات ناجحة.',u:D('1Tu8aE52Wmzyd0uzEfkcULgrZdptEUTVO')},
+ {t:'Metro Drift',k:'لعبة متصفح',d:'لعبة قيادة ليلية بنسختين، مع تقرير اختبار ولقطات للجوال والكمبيوتر.',u:D('1FRcC2JBq0YD1L_GCV-I7l6yRbibd-Bni')},
+ {t:'DinoRampage',k:'لعبة PWA',d:'لعبة لا نهائية قابلة للتثبيت وتعمل دون اتصال عبر Service Worker.',u:D('18_jZZ-LkDizxNnAFMoMNJqmWS-BF2t88')}
+];
+
+const skills = [
+ {t:'التقنية المالية',c:'#10b981',d:'من MIZAN وFinLens وموعد وWinterChain.',x:['دفتر القيد المزدوج','مطابقة التسويات والرسوم','قواعد مخاطر المعاملات','كشف الشذوذ','توقع السيولة','توعية الاحتيال','عقود ذكية']},
+ {t:'التحليل والبيانات',c:'#3b82f6',d:'من Equity Lab وCashflow وسديم ومصنع الأغذية.',x:['تحليل القوائم المالية','النسب المالية وتحليل دوبونت','التقييم بالتدفقات المخصومة','الاختبار التاريخي','تحليل الحساسية','السلاسل الزمنية','تحليل المشاعر','تنظيف البيانات وسلامة الربط']},
+ {t:'الأدوات',c:'#94a3b8',d:'مستخدمة في تنفيذ المشاريع أعلاه.',x:['توظيف الذكاء الاصطناعي في التطوير (Claude Code وChatGPT)','Python','pandas','PySpark','scikit-learn','SQLite','Hugging Face','Excel','JavaScript','Solidity','Java Android','Google Colab']}
+];
+
+const links = [
+ {t:'GitHub',u:'https://github.com/majid2020asasdf12-star'},
+ {t:'LinkedIn',u:''},
+ {t:'البريد الإلكتروني',u:''},
+ {t:'السيرة الذاتية (PDF)',u:''}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips = a => '<div class="chips">' + a.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>';
+const card = p => `<article class="case${p.big ? ' big' : ''}" data-cat="${p.cat}">
+ <div class="body">
+  <div><h3>${esc(p.title)}</h3><div class="kind">${esc(p.kind)}</div>${p.ai ? '<span class="aib">بمساعدة الذكاء الاصطناعي</span>' : ''}</div>
+  <dl>
+   <div><dt>المشكلة</dt><dd>${esc(p.problem)}</dd></div>
+   <div><dt>الحل</dt><dd>${esc(p.solution)}</dd></div>
+   <div><dt>الأدوات</dt><dd>${chips(p.tools)}</dd></div>
+   <div><dt>النتيجة</dt><dd>${esc(p.result)}</dd></div>
+  </dl>
+  ${p.proof ? `<p class="proof">${esc(p.proof)}</p>` : ''}
+  <div class="act">${p.gh ? `<a class="btn pri" href="${esc(G(p.gh))}" target="_blank" rel="noopener">الكود على GitHub</a>` : ''}${p.link ? `<a class="btn pri${p.gh ? ' sec' : ''}" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || 'ملفات المشروع')}</a>` : (p.gh ? '' : '<span class="ask">الملفات متاحة عند الطلب</span>')}${p.link2 ? `<a class="btn pri sec" href="${esc(p.link2)}" target="_blank" rel="noopener">ملفات البيانات</a>` : ''}</div>
+ </div>
+ ${p.img ? `<div class="shot"><img src="${esc(p.img)}" alt="لقطة من ${esc(p.title)}" loading="lazy"></div>` : ''}
+</article>`;
+
+const list = document.getElementById('list');
+const fil = document.getElementById('filters');
+let cur = 'all';
+const draw = () => {
+ list.innerHTML = projects.filter(p => cur === 'all' || p.cat === cur).map(card).join('');
+ for (const b of fil.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.c === cur);
+};
+fil.innerHTML = cats.map(([c, t]) => `<button type="button" data-c="${c}">${esc(t)}</button>`).join('');
+fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; draw(); } });
+draw();
+
+document.getElementById('others').innerHTML = others.map(o => `<div><span>${esc(o.k)}</span><b>${esc(o.t)}</b><p>${esc(o.d)}</p><a href="${esc(o.u)}" target="_blank" rel="noopener">عرض المشروع</a>${o.gh ? ` · <a href="${esc(G(o.gh))}" target="_blank" rel="noopener">GitHub</a>` : ''}</div>`).join('');
+
+document.getElementById('sk').innerHTML = skills.map(s => `<div class="sk" style="--c:${s.c}">
+ <h3><i></i>${esc(s.t)}</h3><p>${esc(s.d)}</p>${chips(s.x)}</div>`).join('');
+
+document.getElementById('links').innerHTML = links.map(l => l.u
+ ? `<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>${esc(l.u.replace(/^https?:\/\//,''))}</span></a>`
+ : `<div><b>${esc(l.t)}</b><span>يُضاف قريباً</span></div>`).join('');
+
+addEventListener('claude:export', e => e.detail.setRows('#list', projects.map(p => ({'المشروع':p.title,'المجال':p.kind,'المشكلة':p.problem,'الحل':p.solution,'الأدوات':p.tools.join('، '),'النتيجة':p.result,'الرابط':p.link}))));
+}
+</script>
+</body>
+</html>
