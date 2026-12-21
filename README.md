@@ -4,7 +4,7 @@ My personal portfolio website. I am a FinTech diploma student at Umm Al-Qura Uni
 
 The site shows my projects in payments, financial analysis, data and AI. Each project explains the problem, what I built, the tools and the result, with a link to its code on GitHub.
 
-**Live site:** https://majid2020asasdf12-star.github.io
+**Live site:** https://majidfintech.github.io
 
 ---
 
