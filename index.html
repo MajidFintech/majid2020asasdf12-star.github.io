@@ -124,6 +124,12 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 .case .act a{min-height:44px;font-size:15px;padding:0 16px}
 .sec{background:transparent;color:var(--emInk);border-color:var(--line)!important}
 .aib{display:inline-block;margin-top:8px;font-size:13px;padding:2px 10px;border-radius:99px;background:light-dark(#eff6ff,#10264a);color:light-dark(#1d4ed8,#93c5fd)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.gpa{display:block;font-size:22px;color:var(--emInk);margin:6px 0 12px}
+.hrs{list-style:none;margin:10px 0 0;padding:0}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs b{color:var(--emInk);white-space:nowrap}
+@media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)}}
 .ask{font-size:14.5px;color:var(--mute);align-self:center}
 .big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .big .shot{aspect-ratio:auto;border-bottom:0;border-inline-start:1px solid var(--line)}
@@ -143,6 +149,7 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
   <li><a href="#projects">المشاريع</a></li>
   <li><a href="#more">أعمال أخرى</a></li>
   <li><a href="#skills">المهارات</a></li>
+  <li><a href="#edu">التعليم</a></li>
   <li><a href="#contact">التواصل</a></li>
  </ul>
 </div></nav>
@@ -150,14 +157,15 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 <header class="hero band" id="top">
  <div class="wrap">
   <div>
-   <span class="tag"><b></b>متاح لتدريب تعاوني</span>
+   <span class="tag"><b></b>متاح لتدريب تعاوني في الفصل الدراسي الثاني</span>
    <h1>ماجد العتيبي، تقني مالي يبني بالذكاء الاصطناعي ويتحقق من النتائج</h1>
    <p>أدرس دبلوم التقنية المالية في جامعة أم القرى. أستخدم أدوات الذكاء الاصطناعي لتحويل مشكلة مالية إلى نموذج أولي يعمل في وقت قصير: عمليات المدفوعات والتسويات، ومراجعة مخاطر المعاملات، وتوقع السيولة، واختبار استراتيجيات الأسهم. ثم أتحقق من النتائج بالاختبارات وأوثّق حدود كل نموذج. أبحث عن تدريب تعاوني في فريق تقنية مالية أو مصرفي.</p>
    <div class="cta">
     <a class="btn pri" href="#projects">استعرض مشاريعي</a>
-    <span class="btn ghost off" aria-disabled="true" title="يُضاف عند رفع ملف السيرة الذاتية">تحميل السيرة الذاتية</span>
+    <a class="btn ghost" href="cv/Majed_Alotaibi_Banking_Coop_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية: البنوك والمدفوعات</a>
+    <a class="btn ghost" href="cv/Majed_Alotaibi_Data_Coop_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية: البيانات والأتمتة</a>
    </div>
-   <p class="note">السيرة الذاتية تُضاف قريباً.</p>
+   <p class="note">السيرتان بالإنجليزية، كل واحدة موجّهة لنوع من فرص التدريب.</p>
   </div>
   <div class="art" aria-hidden="true">
    <svg viewBox="0 0 520 440" role="img">
@@ -215,7 +223,7 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
  <div class="wrap facts">
   <div><b>19 مشروعاً</b><span>في التقنية المالية والبيانات والتحول الرقمي</span></div>
   <div><b>139 اختباراً آلياً</b><span>ناجحة في MIZAN وATLAS وEquity Lab</span></div>
-  <div><b>دبلوم التقنية المالية</b><span>جامعة أم القرى، الكلية التطبيقية</span></div>
+  <div><b>معدل 3.70 من 4.00</b><span>دبلوم التقنية المالية، جامعة أم القرى</span></div>
  </div>
 </header>
 
@@ -265,11 +273,40 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
  </div>
 </section>
 
+<section class="band alt" id="edu">
+ <div class="wrap">
+  <div class="head">
+   <h2>التعليم والتدريب</h2>
+   <p>متاح للتدريب التعاوني في الفصل الدراسي الثاني.</p>
+  </div>
+  <div class="edu">
+   <div class="sk" style="--c:#10b981">
+    <h3><i></i>دبلوم التقنية المالية</h3>
+    <p>جامعة أم القرى، الكلية التطبيقية · من 2025 · التخرج المتوقع 2027</p>
+    <b class="gpa">المعدل 3.70 من 4.00</b>
+    <p>مقررات ذات صلة:</p>
+    <div class="chips"><span>المحاسبة</span><span>التمويل والاستثمار</span><span>حوكمة البيانات</span><span>الأمن السيبراني</span><span>البيانات الضخمة وتعلم الآلة</span><span>تطبيقات الذكاء الاصطناعي في الأعمال</span></div>
+   </div>
+   <div class="sk" style="--c:#3b82f6">
+    <h3><i></i>دورات تدريبية (شهادات حضور)</h3>
+    <p>معهد انتشار العلم للتدريب · 2026</p>
+    <ul class="hrs">
+     <li><span>تحليل البيانات باستخدام Power BI</span><b>25 ساعة</b></li>
+     <li><span>تحليل البيانات بالذكاء الاصطناعي</span><b>28 ساعة</b></li>
+     <li><span>مهارات Excel ومعالجة البيانات</span><b>20 ساعة</b></li>
+    </ul>
+    <p style="margin-top:14px">اللغات: العربية (اللغة الأم)، والإنجليزية (متوسط).</p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band contact" id="contact">
  <div class="wrap">
   <div>
    <h2>لنتحدث عن فرصة تدريب</h2>
    <p style="margin-top:12px">إذا كانت جهتكم تبحث عن متدرب تعاوني في التقنية المالية، يسعدني التواصل وشرح أي مشروع بالتفصيل وتشغيله أمامكم.</p>
+   <p style="margin-top:8px">مكة المكرمة، المملكة العربية السعودية</p>
   </div>
   <div class="links" id="links"></div>
  </div>
@@ -414,14 +451,15 @@ const others = [
 const skills = [
  {t:'التقنية المالية',c:'#10b981',d:'من MIZAN وFinLens وموعد وWinterChain.',x:['دفتر القيد المزدوج','مطابقة التسويات والرسوم','قواعد مخاطر المعاملات','كشف الشذوذ','توقع السيولة','توعية الاحتيال','عقود ذكية']},
  {t:'التحليل والبيانات',c:'#3b82f6',d:'من Equity Lab وCashflow وسديم ومصنع الأغذية.',x:['تحليل القوائم المالية','النسب المالية وتحليل دوبونت','التقييم بالتدفقات المخصومة','الاختبار التاريخي','تحليل الحساسية','السلاسل الزمنية','تحليل المشاعر','تنظيف البيانات وسلامة الربط']},
- {t:'الأدوات',c:'#94a3b8',d:'مستخدمة في تنفيذ المشاريع أعلاه.',x:['توظيف الذكاء الاصطناعي في التطوير (Claude Code وChatGPT)','Python','pandas','PySpark','scikit-learn','SQLite','Hugging Face','Excel','JavaScript','Solidity','Java Android','Google Colab']}
+ {t:'الأدوات',c:'#94a3b8',d:'مستخدمة في تنفيذ المشاريع أعلاه.',x:['توظيف الذكاء الاصطناعي في التطوير (Claude Code وChatGPT)','Python','pandas','PySpark','scikit-learn','SQL (SQLite)','Power BI','Excel PivotTables','Hugging Face','Excel','JavaScript','Solidity','Java Android','Google Colab']}
 ];
 
 const links = [
  {t:'GitHub',u:'https://github.com/MajidFintech'},
- {t:'LinkedIn',u:''},
- {t:'البريد الإلكتروني',u:''},
- {t:'السيرة الذاتية (PDF)',u:''}
+ {t:'LinkedIn',u:'https://www.linkedin.com/in/majed-al-otaibi-170926299/',s:'linkedin.com/in/majed-al-otaibi'},
+ {t:'البريد الإلكتروني',u:'mailto:majid.alotaibi.fintech@gmail.com',s:'majid.alotaibi.fintech@gmail.com'},
+ {t:'السيرة الذاتية: البنوك والمدفوعات',u:'cv/Majed_Alotaibi_Banking_Coop_CV.pdf',s:'PDF'},
+ {t:'السيرة الذاتية: البيانات والأتمتة',u:'cv/Majed_Alotaibi_Data_Coop_CV.pdf',s:'PDF'}
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -458,7 +496,7 @@ document.getElementById('sk').innerHTML = skills.map(s => `<div class="sk" style
  <h3><i></i>${esc(s.t)}</h3><p>${esc(s.d)}</p>${chips(s.x)}</div>`).join('');
 
 document.getElementById('links').innerHTML = links.map(l => l.u
- ? `<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>${esc(l.u.replace(/^https?:\/\//,''))}</span></a>`
+ ? `<a href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.t)}</b><span>${esc(l.s || l.u.replace(/^https?:\/\//,''))}</span></a>`
  : `<div><b>${esc(l.t)}</b><span>يُضاف قريباً</span></div>`).join('');
 
 addEventListener('claude:export', e => e.detail.setRows('#list', projects.map(p => ({'المشروع':p.title,'المجال':p.kind,'المشكلة':p.problem,'الحل':p.solution,'الأدوات':p.tools.join('، '),'النتيجة':p.result,'الرابط':p.link}))));
