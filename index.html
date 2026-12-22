@@ -17,7 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{line-height:1.15;margin:0}
@@ -173,7 +173,7 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 .tx-act .btn{justify-content:center;width:100%}
 .tx-skip{background:none;border:0;color:#64748b;font:inherit;font-size:14.5px;min-height:44px;cursor:pointer}
 .tx-skip:focus-visible{outline:3px solid #10b981;outline-offset:2px;border-radius:8px}
-@media(prefers-reduced-motion:reduce){.tx{animation:none}}
+
 
 /* motion: purposeful, short, ease-out; disabled under reduced motion */
 :root{--ease:cubic-bezier(.2,.7,.2,1)}
@@ -198,17 +198,25 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 @keyframes float{50%{transform:translateY(-6px)}}
 .tag b{animation:live 2s ease-in-out infinite}
 @keyframes live{50%{box-shadow:0 0 0 6px #10b98100;opacity:.7}}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(32px) scale(.98);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .case{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
-.case.rv{transition:opacity .6s var(--ease) var(--d,0s),transform .6s var(--ease) var(--d,0s)}
+.case.rv{transition:opacity .7s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
 .case:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,29,54,.12);border-color:#10b98155}
 .case .shot img{transition:transform .5s var(--ease)}
 .case:hover .shot img{transform:scale(1.03)}
 .btn{transition:background-color .2s,color .2s,border-color .2s,transform .15s}
 .btn:active,.navcta:active{transform:scale(.97)}
 .more-d[open] p{animation:rise .3s var(--ease) both}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tx-ok path{stroke-dashoffset:0}.hero .art .line{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ /* devices with motion effects off still get calm fades, never movement */
+ .tx,.tx-ok,.tx dl>div,.tx-act,.hero .wrap>div:first-child>*,.hero .art,.more-d[open] p{animation-name:fade!important}
+ .intro.out .tx{animation-name:fadeout!important}
+ .hero .art .phone,.tag b,.tx-ok::after{animation:none!important}
+ .rv{transform:none!important}
+ .case:hover,.case:hover .shot img,.btn:active,.navcta:active{transform:none!important}
+}
 .held .hero *{animation-play-state:paused!important}
 </style>
 </head>
@@ -601,19 +609,18 @@ addEventListener('claude:export', e => e.detail.setRows('#list', projects.map(p 
 }
 
 {
-// إشعار الترحيب: يظهر مرة واحدة في كل زيارة
+// إشعار الترحيب
 const box = document.getElementById('intro');
 let seen = false;
-try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+// يظهر في كل فتح للصفحة حتى يراه كل زائر
 const to = new URLSearchParams(location.search).get('to');
 if (to && to.trim()) document.getElementById('txto').textContent = to.trim().slice(0, 60);
 const d = new Date();
 document.getElementById('txd').textContent = d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
-const RMi = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const close = () => {
  if (box.hidden || box.classList.contains('out')) return;
  const done = () => { box.hidden = true; box.classList.remove('out'); document.body.classList.remove('held'); };
- if (RMi) done(); else { box.classList.add('out'); setTimeout(done, 280); }
+ box.classList.add('out'); setTimeout(done, 280);
  document.body.style.overflow = '';
  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
 };
@@ -630,10 +637,9 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(
 }
 
 {
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count = el => {
   const node = el && [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
-  if (!node || RM) return;
+  if (!node) return;
   const txt = node.textContent, m = txt.match(/[\d.]+/), end = parseFloat(m[0]), dec = (m[0].split('.')[1] || '').length;
   const t0 = performance.now(), dur = 900;
   const step = now => { const k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
@@ -641,13 +647,13 @@ const count = el => {
   requestAnimationFrame(step);
 };
 if (!document.getElementById('intro').hidden) setTimeout(() => count(document.querySelector('.tx-amt')), 500);
-if (!RM && 'IntersectionObserver' in window) {
+if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
     e.target.classList.add('in'); const t = e.target; setTimeout(() => t.classList.remove('rv', 'in'), 1100); if (e.target.matches('.facts>div')) count(e.target.querySelector('b')); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   const groups = [['.band .head'], ['.flow>div', 1], ['.facts>div', 1], ['#list .case', 1], ['#others>div', 1], ['#sk>div', 1], ['.edu>div', 1], ['#contact .wrap>div', 1]];
   const watch = () => { for (const [sel, stag] of groups) document.querySelectorAll(sel).forEach((el, i) => {
       if (el.classList.contains('rv')) return;
-      el.classList.add('rv'); if (stag) el.style.setProperty('--d', (i % 3) * 0.08 + 's'); io.observe(el); }); };
+      el.classList.add('rv'); if (stag) el.style.setProperty('--d', (i % 3) * 0.12 + 's'); io.observe(el); }); };
   const ib = document.getElementById('intro');
   if (ib.hidden) watch(); else new MutationObserver((_, mo) => { if (ib.hidden) { mo.disconnect(); watch(); } }).observe(ib, { attributes: true, attributeFilter: ['hidden'] });
   new MutationObserver(watch).observe(document.getElementById('list'), { childList: true });
