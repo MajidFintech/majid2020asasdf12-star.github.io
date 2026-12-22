@@ -41,6 +41,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto}
 nav ul a{display:block;padding:10px 12px;text-decoration:none;color:#c9d6e6;border-radius:8px;white-space:nowrap}
 nav ul a:hover{color:#fff;background:#ffffff10}
+nav ul{margin-inline-start:auto}
+.navcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--em);color:#04261a;font-weight:700;text-decoration:none;white-space:nowrap}
+.navcta:hover{background:var(--em2)}
+.navcta:focus-visible{outline:3px solid var(--em2);outline-offset:3px}
 
 /* hero */
 .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding-top:clamp(36px,5vw,72px)}
@@ -91,6 +95,8 @@ nav ul a:hover{color:#fff;background:#ffffff10}
 .contact{background:var(--navy);color:#fff}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .contact p{color:#c9d6e6}
+.endcta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.endcta .btn{flex:1 1 200px;justify-content:center;min-height:52px;font-size:17px}
 .links{display:grid;gap:12px}
 .links a,.links div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1f;text-decoration:none}
 .links span{color:#9fb0c6;font-size:14.5px}
@@ -111,6 +117,7 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .filters button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.filters small{opacity:.7;font-size:13px}
 .filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .filters button:focus-visible{outline:3px solid var(--em);outline-offset:2px}
 .case{padding:0;overflow:hidden}
@@ -130,6 +137,10 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 .hrs li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .hrs b{color:var(--emInk);white-space:nowrap}
 @media(max-width:900px){.edu{grid-template-columns:minmax(0,1fr)}}
+.more-d{border-top:1px solid var(--line);padding-top:10px}
+.more-d summary{cursor:pointer;color:var(--emInk);font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;list-style-position:inside}
+.more-d summary:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.more-d p{color:var(--mute);margin-top:4px}
 .ask{font-size:14.5px;color:var(--mute);align-self:center}
 .big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .big .shot{aspect-ratio:auto;border-bottom:0;border-inline-start:1px solid var(--line)}
@@ -190,12 +201,12 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 <nav><div class="wrap">
  <a class="logo" href="#top"><i>م</i>ماجد العتيبي</a>
  <ul>
+  <li><a href="#value">لماذا أنا</a></li>
   <li><a href="#projects">المشاريع</a></li>
-  <li><a href="#more">أعمال أخرى</a></li>
   <li><a href="#skills">المهارات</a></li>
   <li><a href="#edu">التعليم</a></li>
-  <li><a href="#contact">التواصل</a></li>
  </ul>
+ <a class="navcta" href="#contact">تواصل معي</a>
 </div></nav>
 
 <header class="hero band" id="top">
@@ -206,10 +217,9 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
    <p>طالب دبلوم التقنية المالية في جامعة أم القرى بمعدل 3.70 من 4.00. أبني بأدوات الذكاء الاصطناعي نماذج أولية لعمليات المدفوعات والتسويات، ومراجعة مخاطر المعاملات، وتوقع السيولة، وأتحقق من كل نموذج بالاختبارات قبل عرضه. أتقدّم لفرصة تدريب تعاوني في الفصل الدراسي الثاني لدى بنك أو شركة تقنية مالية.</p>
    <div class="cta">
     <a class="btn pri" href="#projects">استعرض مشاريعي</a>
-    <a class="btn ghost" href="cv/Majed_Alotaibi_Banking_Coop_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية: البنوك والمدفوعات</a>
-    <a class="btn ghost" href="cv/Majed_Alotaibi_Data_Coop_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية: البيانات والأتمتة</a>
+    <a class="btn ghost" href="cv/Majed_Alotaibi_Banking_Coop_CV.pdf" target="_blank" rel="noopener">تحميل السيرة الذاتية</a>
    </div>
-   <p class="note">السيرتان بالإنجليزية، كل واحدة موجّهة لنوع من فرص التدريب.</p>
+   <p class="note">السيرة بالإنجليزية. تتوفر <a href="cv/Majed_Alotaibi_Data_Coop_CV.pdf" target="_blank" rel="noopener">نسخة لفرص تحليل البيانات</a>.</p>
   </div>
   <div class="art" aria-hidden="true">
    <svg viewBox="0 0 520 440" role="img">
@@ -271,17 +281,17 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
  </div>
 </header>
 
-<section class="band alt" id="method">
+<section class="band alt" id="value">
  <div class="wrap">
   <div class="head">
-   <h2>طريقتي في العمل</h2>
-   <p>أستخدم الذكاء الاصطناعي أداةً للبناء، والقرار في النهاية للأرقام والاختبارات.</p>
+   <h2>ما الذي أضيفه لفريقكم</h2>
+   <p>أربع نقاط، ولكل نقطة دليل من مشاريعي يمكنكم فتحه والتحقق منه.</p>
   </div>
   <div class="flow steps">
-   <div><b>أبدأ بمشكلة حقيقية</b><span>مثال: ملاحظات السلامة في الروضة متفرقة بين الأوراق والرسائل.</span></div>
-   <div><b>أبني بالذكاء الاصطناعي</b><span>أوجّه الأدوات لبناء نموذج يعمل، ثم أراجع منطقه وبياناته.</span></div>
-   <div><b>أتحقق بالاختبارات</b><span>مثال: 109 اختبارات آلية ناجحة في MIZAN.</span></div>
-   <div><b>أوثّق ما لم ينجح</b><span>مثال: في مختبر السيولة تفوقت طريقة بسيطة على نموذج الذكاء الاصطناعي، فذكرت ذلك.</span></div>
+   <div><b>أفهم العمليات المالية</b><span>بنيت دفتر قيد مزدوج ومطابقة تسويات ورسوم في MIZAN: 2,881 معاملة وصافي الدفتر صفر.</span></div>
+   <div><b>أنجز بسرعة بالذكاء الاصطناعي</b><span>أوجّه أدوات الذكاء الاصطناعي لبناء نموذج يعمل، ثم أراجع منطقه وبياناته بنفسي.</span></div>
+   <div><b>أتحقق قبل التسليم</b><span>139 اختباراً آلياً ناجحاً في ثلاثة مشاريع، وأعدت تشغيل النتائج فتطابقت.</span></div>
+   <div><b>أقول بوضوح ما لم ينجح</b><span>في مختبر السيولة تفوقت طريقة بسيطة على نموذج الذكاء الاصطناعي، فذكرت ذلك بدل إخفائه.</span></div>
   </div>
  </div>
 </section>
@@ -352,7 +362,13 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
    <p style="margin-top:12px">أستطيع البدء في التدريب التعاوني في الفصل الدراسي الثاني. يسعدني ترتيب مقابلة أشرح فيها أي مشروع وأشغّله أمامكم، وأتعلم من فريقكم كيف تُبنى الحلول المالية في بيئة عمل حقيقية.</p>
    <p style="margin-top:8px">مكة المكرمة، المملكة العربية السعودية</p>
   </div>
-  <div class="links" id="links"></div>
+  <div>
+   <div class="endcta">
+    <a class="btn pri" href="mailto:majid.alotaibi.fintech@gmail.com">راسلني لترتيب مقابلة</a>
+    <a class="btn ghost" href="cv/Majed_Alotaibi_Banking_Coop_CV.pdf" target="_blank" rel="noopener">تحميل السيرة الذاتية</a>
+   </div>
+   <div class="links" id="links"></div>
+  </div>
  </div>
 </section>
 
@@ -513,10 +529,10 @@ const card = p => `<article class="case${p.big ? ' big' : ''}" data-cat="${p.cat
   <div><h3>${esc(p.title)}</h3><div class="kind">${esc(p.kind)}</div>${p.ai ? '<span class="aib">بمساعدة الذكاء الاصطناعي</span>' : ''}</div>
   <dl>
    <div><dt>المشكلة</dt><dd>${esc(p.problem)}</dd></div>
-   <div><dt>الحل</dt><dd>${esc(p.solution)}</dd></div>
-   <div><dt>الأدوات</dt><dd>${chips(p.tools)}</dd></div>
    <div><dt>النتيجة</dt><dd>${esc(p.result)}</dd></div>
+   <div><dt>الأدوات</dt><dd>${chips(p.tools)}</dd></div>
   </dl>
+  <details class="more-d"><summary>كيف بنيته</summary><p>${esc(p.solution)}</p></details>
   ${p.proof ? `<p class="proof">${esc(p.proof)}</p>` : ''}
   <div class="act">${p.gh ? `<a class="btn pri" href="${esc(G(p.gh))}" target="_blank" rel="noopener">الكود على GitHub</a>` : ''}${p.link ? `<a class="btn pri${p.gh ? ' sec' : ''}" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText || 'ملفات المشروع')}</a>` : (p.gh ? '' : '<span class="ask">الملفات متاحة عند الطلب</span>')}${p.link2 ? `<a class="btn pri sec" href="${esc(p.link2)}" target="_blank" rel="noopener">ملفات البيانات</a>` : ''}</div>
  </div>
@@ -530,7 +546,7 @@ const draw = () => {
  list.innerHTML = projects.filter(p => cur === 'all' || p.cat === cur).map(card).join('');
  for (const b of fil.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.c === cur);
 };
-fil.innerHTML = cats.map(([c, t]) => `<button type="button" data-c="${c}">${esc(t)}</button>`).join('');
+fil.innerHTML = cats.map(([c, t]) => `<button type="button" data-c="${c}">${esc(t)} <small>${c === 'all' ? projects.length : projects.filter(p => p.cat === c).length}</small></button>`).join('');
 fil.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.c; draw(); } });
 draw();
 
