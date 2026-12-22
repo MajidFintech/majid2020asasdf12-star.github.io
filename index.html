@@ -174,6 +174,42 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 .tx-skip{background:none;border:0;color:#64748b;font:inherit;font-size:14.5px;min-height:44px;cursor:pointer}
 .tx-skip:focus-visible{outline:3px solid #10b981;outline-offset:2px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){.tx{animation:none}}
+
+/* motion: purposeful, short, ease-out; disabled under reduced motion */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+.tx-ok{animation:pop .45s var(--ease) .3s both}
+.tx-ok path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .4s var(--ease) .6s forwards}
+.tx-ok::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 #10b98166;animation:ring 1s ease-out .8s 1}
+.tx-ok{position:relative}
+.tx dl>div{animation:rise .4s var(--ease) both}
+.tx dl>div:nth-child(1){animation-delay:.75s}.tx dl>div:nth-child(2){animation-delay:.83s}.tx dl>div:nth-child(3){animation-delay:.91s}.tx dl>div:nth-child(4){animation-delay:.99s}
+.tx-act{animation:rise .4s var(--ease) 1.1s both}
+.intro.out{animation:fadeout .28s ease forwards}.intro.out .tx{animation:sink .28s ease forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{to{box-shadow:0 0 0 18px #10b98100}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes sink{to{transform:translateY(12px) scale(.97);opacity:0}}
+.hero .wrap>div:first-child>*{animation:rise .6s var(--ease) both}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>:nth-child(3){animation-delay:.16s}.hero .wrap>div:first-child>:nth-child(4){animation-delay:.24s}.hero .wrap>div:first-child>:nth-child(5){animation-delay:.3s}
+.hero .art{animation:rise .8s var(--ease) .2s both}
+.hero .art .line{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s var(--ease) .5s forwards}
+.hero .art .phone{animation:float 6s ease-in-out 1.5s infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.tag b{animation:live 2s ease-in-out infinite}
+@keyframes live{50%{box-shadow:0 0 0 6px #10b98100;opacity:.7}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.case{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+.case.rv{transition:opacity .6s var(--ease) var(--d,0s),transform .6s var(--ease) var(--d,0s)}
+.case:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,29,54,.12);border-color:#10b98155}
+.case .shot img{transition:transform .5s var(--ease)}
+.case:hover .shot img{transform:scale(1.03)}
+.btn{transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.btn:active,.navcta:active{transform:scale(.97)}
+.more-d[open] p{animation:rise .3s var(--ease) both}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tx-ok path{stroke-dashoffset:0}.hero .art .line{stroke-dashoffset:0}}
+.held .hero *{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -237,11 +273,12 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
     <text x="294" y="76" fill="#9fb0c6" font-size="14" text-anchor="end" font-family="IBM Plex Sans Arabic">نمو التدفق النقدي</text>
     <text x="294" y="108" fill="#fff" font-size="26" font-weight="700" text-anchor="end" font-family="IBM Plex Sans Arabic">لوحة مالية</text>
     <path d="M40 236 L80 214 L120 222 L160 190 L200 196 L240 160 L290 132 L290 252 L40 252Z" fill="url(#ar)"/>
-    <path d="M40 236 L80 214 L120 222 L160 190 L200 196 L240 160 L290 132" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="line" d="M40 236 L80 214 L120 222 L160 190 L200 196 L240 160 L290 132" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="290" cy="132" r="7" fill="#34d399" stroke="#132d52" stroke-width="3"/>
     <g fill="#3b82f6" opacity=".55"><rect x="48" y="244" width="14" height="8" rx="2"/><rect x="88" y="240" width="14" height="12" rx="2"/><rect x="128" y="236" width="14" height="16" rx="2"/><rect x="168" y="230" width="14" height="22" rx="2"/><rect x="208" y="226" width="14" height="26" rx="2"/><rect x="248" y="220" width="14" height="32" rx="2"/></g>
     <!-- phone -->
     <ellipse cx="400" cy="420" rx="92" ry="10" fill="#000" opacity=".25"/>
+    <g class="phone">
     <rect x="318" y="70" width="170" height="340" rx="28" fill="#0a1a30"/>
     <rect x="326" y="78" width="154" height="324" rx="22" fill="url(#ph)"/>
     <rect x="378" y="88" width="50" height="8" rx="4" fill="#0a1a30"/>
@@ -261,6 +298,7 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
      <circle cx="453" cy="319" r="8" fill="#3b82f644"/><text x="438" y="323" fill="#dbe6f3" text-anchor="end">فاتورة</text><text x="350" y="323" fill="#9fb0c6">−١٢٠</text>
      <rect x="340" y="342" width="126" height="34" rx="8" fill="#ffffff0d"/>
      <circle cx="453" cy="359" r="8" fill="#10b98144"/><text x="438" y="363" fill="#dbe6f3" text-anchor="end">ادخار</text><text x="350" y="363" fill="#34d399">+٢٠٠</text>
+    </g>
     </g>
     <!-- secure badge -->
     <g transform="translate(36 300)">
@@ -571,13 +609,17 @@ const to = new URLSearchParams(location.search).get('to');
 if (to && to.trim()) document.getElementById('txto').textContent = to.trim().slice(0, 60);
 const d = new Date();
 document.getElementById('txd').textContent = d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
+const RMi = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const close = () => {
- box.hidden = true;
+ if (box.hidden || box.classList.contains('out')) return;
+ const done = () => { box.hidden = true; box.classList.remove('out'); document.body.classList.remove('held'); };
+ if (RMi) done(); else { box.classList.add('out'); setTimeout(done, 280); }
  document.body.style.overflow = '';
  try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
 };
 if (!seen) {
  box.hidden = false;
+ document.body.classList.add('held');
  document.body.style.overflow = 'hidden';
  document.getElementById('txgo').focus();
 }
@@ -585,6 +627,31 @@ document.getElementById('txgo').addEventListener('click', () => { close(); docum
 document.getElementById('txskip').addEventListener('click', close);
 box.addEventListener('click', e => { if (e.target === box) close(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+}
+
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const count = el => {
+  const node = el && [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.textContent));
+  if (!node || RM) return;
+  const txt = node.textContent, m = txt.match(/[\d.]+/), end = parseFloat(m[0]), dec = (m[0].split('.')[1] || '').length;
+  const t0 = performance.now(), dur = 900;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
+    node.textContent = txt.replace(m[0], v.toFixed(dec)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+if (!document.getElementById('intro').hidden) setTimeout(() => count(document.querySelector('.tx-amt')), 500);
+if (!RM && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {
+    e.target.classList.add('in'); const t = e.target; setTimeout(() => t.classList.remove('rv', 'in'), 1100); if (e.target.matches('.facts>div')) count(e.target.querySelector('b')); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const groups = [['.band .head'], ['.flow>div', 1], ['.facts>div', 1], ['#list .case', 1], ['#others>div', 1], ['#sk>div', 1], ['.edu>div', 1], ['#contact .wrap>div', 1]];
+  const watch = () => { for (const [sel, stag] of groups) document.querySelectorAll(sel).forEach((el, i) => {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv'); if (stag) el.style.setProperty('--d', (i % 3) * 0.08 + 's'); io.observe(el); }); };
+  const ib = document.getElementById('intro');
+  if (ib.hidden) watch(); else new MutationObserver((_, mo) => { if (ib.hidden) { mo.disconnect(); watch(); } }).observe(ib, { attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(watch).observe(document.getElementById('list'), { childList: true });
+}
 }
 </script>
 </body>
