@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بورتفوليو ماجد</title>
-<meta name="claude:search" content="موقع بورتفوليو شخصي باللغة العربية لطالب تقنية مالية يوظّف الذكاء الاصطناعي ويبحث عن تدريب تعاوني. يعرض مشاريع المدفوعات والمخاطر والسيولة والأسهم كدراسات حالة مع لقطات شاشة وتصفية حسب المجال، وأقسام للمهارات والتواصل. تصميم كحلي داكن مع أخضر زمردي.">
+<meta name="claude:search" content="موقع بورتفوليو شخصي باللغة العربية لطالب تقنية مالية يوظّف الذكاء الاصطناعي ويتقدم لتدريب تعاوني. يبدأ بإشعار ترحيبي بأسلوب إشعار تحويل بنكي، ثم يعرض مشاريع المدفوعات والمخاطر والسيولة والأسهم كدراسات حالة مع لقطات شاشة وتصفية حسب المجال، وأقسام للتعليم والمهارات والسيرة الذاتية والتواصل. تصميم كحلي داكن مع أخضر زمردي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -140,9 +140,53 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 .more p{color:var(--mute);font-size:15px;margin-top:6px}
 .more a{font-size:14.5px;color:var(--emInk);display:inline-block;margin-top:8px}
 @media(max-width:900px){.big{grid-template-columns:minmax(0,1fr)}.big .shot{border-inline-start:0;border-bottom:1px solid var(--line);order:-1}}
+
+/* intro transfer notice */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,12,26,.72);backdrop-filter:blur(6px)}
+.intro[hidden]{display:none}
+.tx{width:min(420px,100%);background:#fff;color:#0f172a;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);animation:rise .5s ease both}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.tx-top{background:linear-gradient(160deg,#0b1d36,#13325a);color:#fff;padding:22px 22px 26px;text-align:center}
+.tx-top small{display:flex;justify-content:space-between;color:#9fb0c6;font-size:13px;margin-bottom:18px}
+.tx-ok{width:58px;height:58px;border-radius:50%;background:#10b981;display:grid;place-items:center;margin:0 auto 12px;box-shadow:0 0 0 8px #10b98126}
+.tx-ok svg{width:30px;height:30px}
+.tx-top h2{font-size:22px;margin:0 0 4px}
+.tx-top p{color:#c9d6e6;font-size:15px;margin:0}
+.tx-amt{margin-top:14px;font-size:30px;font-weight:700;color:#34d399;line-height:1.2}
+.tx-amt span{display:block;font-size:13px;font-weight:500;color:#9fb0c6;margin-top:4px}
+.tx dl{margin:0;padding:8px 22px}
+.tx dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed #dbe3ec;font-size:15px}
+.tx dt{color:#64748b;white-space:nowrap}
+.tx dd{margin:0;font-weight:600;text-align:left}
+.tx-act{display:grid;gap:8px;padding:14px 22px 22px}
+.tx-act .btn{justify-content:center;width:100%}
+.tx-skip{background:none;border:0;color:#64748b;font:inherit;font-size:14.5px;min-height:44px;cursor:pointer}
+.tx-skip:focus-visible{outline:3px solid #10b981;outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.tx{animation:none}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="txh" hidden>
+ <div class="tx">
+  <div class="tx-top">
+   <small><span>إشعار تحويل</span><span id="txd"></span></small>
+   <div class="tx-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <h2 id="txh">وصلك تحويل من ماجد العتيبي</h2>
+   <p>طلب تدريب تعاوني في التقنية المالية</p>
+   <div class="tx-amt">19 مشروعاً<span>و139 اختباراً آلياً ناجحاً · معدل 3.70</span></div>
+  </div>
+  <dl>
+   <div><dt>من</dt><dd>ماجد العتيبي · طالب تقنية مالية</dd></div>
+   <div><dt>إلى</dt><dd id="txto">فريق التوظيف لديكم</dd></div>
+   <div><dt>الغرض</dt><dd>تدريب تعاوني · الفصل الدراسي الثاني</dd></div>
+   <div><dt>المرفقات</dt><dd>مشاريع، سيرة ذاتية، طرق التواصل</dd></div>
+  </dl>
+  <div class="tx-act">
+   <button class="btn pri" type="button" id="txgo">استلام التحويل وعرض الملف</button>
+   <button class="tx-skip" type="button" id="txskip">تخطي</button>
+  </div>
+ </div>
+</div>
 <nav><div class="wrap">
  <a class="logo" href="#top"><i>م</i>ماجد العتيبي</a>
  <ul>
@@ -159,7 +203,7 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
   <div>
    <span class="tag"><b></b>متاح لتدريب تعاوني في الفصل الدراسي الثاني</span>
    <h1>ماجد العتيبي، تقني مالي يبني بالذكاء الاصطناعي ويتحقق من النتائج</h1>
-   <p>أدرس دبلوم التقنية المالية في جامعة أم القرى. أستخدم أدوات الذكاء الاصطناعي لتحويل مشكلة مالية إلى نموذج أولي يعمل في وقت قصير: عمليات المدفوعات والتسويات، ومراجعة مخاطر المعاملات، وتوقع السيولة، واختبار استراتيجيات الأسهم. ثم أتحقق من النتائج بالاختبارات وأوثّق حدود كل نموذج. أبحث عن تدريب تعاوني في فريق تقنية مالية أو مصرفي.</p>
+   <p>طالب دبلوم التقنية المالية في جامعة أم القرى بمعدل 3.70 من 4.00. أبني بأدوات الذكاء الاصطناعي نماذج أولية لعمليات المدفوعات والتسويات، ومراجعة مخاطر المعاملات، وتوقع السيولة، وأتحقق من كل نموذج بالاختبارات قبل عرضه. أتقدّم لفرصة تدريب تعاوني في الفصل الدراسي الثاني لدى بنك أو شركة تقنية مالية.</p>
    <div class="cta">
     <a class="btn pri" href="#projects">استعرض مشاريعي</a>
     <a class="btn ghost" href="cv/Majed_Alotaibi_Banking_Coop_CV.pdf" target="_blank" rel="noopener">السيرة الذاتية: البنوك والمدفوعات</a>
@@ -304,8 +348,8 @@ footer{background:#071426;color:#8ea2bb;font-size:14px;padding:22px max(5vw,16px
 <section class="band contact" id="contact">
  <div class="wrap">
   <div>
-   <h2>لنتحدث عن فرصة تدريب</h2>
-   <p style="margin-top:12px">إذا كانت جهتكم تبحث عن متدرب تعاوني في التقنية المالية، يسعدني التواصل وشرح أي مشروع بالتفصيل وتشغيله أمامكم.</p>
+   <h2>أتطلع للانضمام إلى فريقكم</h2>
+   <p style="margin-top:12px">أستطيع البدء في التدريب التعاوني في الفصل الدراسي الثاني. يسعدني ترتيب مقابلة أشرح فيها أي مشروع وأشغّله أمامكم، وأتعلم من فريقكم كيف تُبنى الحلول المالية في بيئة عمل حقيقية.</p>
    <p style="margin-top:8px">مكة المكرمة، المملكة العربية السعودية</p>
   </div>
   <div class="links" id="links"></div>
@@ -500,6 +544,31 @@ document.getElementById('links').innerHTML = links.map(l => l.u
  : `<div><b>${esc(l.t)}</b><span>يُضاف قريباً</span></div>`).join('');
 
 addEventListener('claude:export', e => e.detail.setRows('#list', projects.map(p => ({'المشروع':p.title,'المجال':p.kind,'المشكلة':p.problem,'الحل':p.solution,'الأدوات':p.tools.join('، '),'النتيجة':p.result,'الرابط':p.link}))));
+}
+
+{
+// إشعار الترحيب: يظهر مرة واحدة في كل زيارة
+const box = document.getElementById('intro');
+let seen = false;
+try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+const to = new URLSearchParams(location.search).get('to');
+if (to && to.trim()) document.getElementById('txto').textContent = to.trim().slice(0, 60);
+const d = new Date();
+document.getElementById('txd').textContent = d.toLocaleDateString('ar-SA-u-ca-gregory', { day: 'numeric', month: 'long', year: 'numeric' });
+const close = () => {
+ box.hidden = true;
+ document.body.style.overflow = '';
+ try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+};
+if (!seen) {
+ box.hidden = false;
+ document.body.style.overflow = 'hidden';
+ document.getElementById('txgo').focus();
+}
+document.getElementById('txgo').addEventListener('click', () => { close(); document.getElementById('top').scrollIntoView(); });
+document.getElementById('txskip').addEventListener('click', close);
+box.addEventListener('click', e => { if (e.target === box) close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
 }
 </script>
 </body>
